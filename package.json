@@ -11,11 +11,11 @@
     "url": "git+https://github.com/NizarindanyLuna21/X.SatisfactionReviews_Node.git"
   },
   "license": "ISC",
+  "type": "module",
   "author": "Nizarindany Luna",
-  "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev" : "nodemon index.js"
   },
   "dependencies": {
     "express": "^5.3.0"
