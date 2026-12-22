@@ -1,4 +1,5 @@
 import express from 'express';     // Importando Express
+import router from './routes/index.js';
 
 const app = express();
 
@@ -6,13 +7,9 @@ const app = express();
 // Definir puerto
 const port = process.env.PORT || 4000;
 
-app.get('/', (req, res) => {
-    res.send('Inicio - Formulario de Registro');
-});
+// Agregar router
+app.use('/', router);
 
-app.get('/ListadoReviews', (req, res) => {
-    res.send('Listado de Reviews');
-})
 
 app.listen(port, () => {
     console.log(`El servidor esta funconando en el puerto ${port}`)
