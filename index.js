@@ -10,6 +10,9 @@ const port = process.env.PORT || 4000;
 // Habilitar Pug
 app.set('view engine', 'pug');
 
+// Definir carpeta publica -> archivos estaticos
+app.use(express.static('public'));
+
 // Agregar router
 app.use('/', router);
 
