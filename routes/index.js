@@ -3,11 +3,11 @@ import express from 'express';     // Importando Express
 const router = express.Router();
 
 router.get('/', (req, res) => {
-    res.send('Inicio - Formulario de Registro');
+    res.render('InicioFormulario');
 });
 
 router.get('/ListadoReviews', (req, res) => {
-    res.send('Listado de Reviews');
+    res.render('ListadoReviews');
 })
 
 export default router;
