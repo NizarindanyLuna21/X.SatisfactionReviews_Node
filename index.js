@@ -1,7 +1,14 @@
 import express from 'express';     // Importando Express
 import router from './routes/index.js';
+import db from './config/db.js'
 
 const app = express();
+
+
+// Conectar base de datos
+db.authenticate()       // Autenticar la bd
+    .then(() => console.log('Base de Datos Conectada'))
+    .catch( error => console.log(error))
 
 
 // Definir puerto
