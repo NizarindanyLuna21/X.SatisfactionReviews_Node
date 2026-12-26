@@ -1,3 +1,19 @@
 extends ./layouts/index
 
 block contenido
+    .container
+        h1.my-5.text-center Reseñas recientes
+        .row.proximos-viajes
+            each Encuestas in Encuesta
+                - const puntos = Number(Encuestas.calificacion) || 0
+                .col-md-6.col-lg-4.mb-4
+                    .card-header.bg-transparent.border-0.pt-3.pb-0(aria-label=`${puntos} de 5 estrellas`)
+                        each n in [1, 2, 3, 4, 5]
+                            if n <= puntos
+                                span.material-symbols-outlined.estrella.estrella-llena star
+                            else
+                                span.material-symbols-outlined.estrella.estrella-vacia star
+                    .card-body
+                        h2= Encuestas.nombre
+                        p= Encuestas.comentarios
+                        p= Encuestas.correo

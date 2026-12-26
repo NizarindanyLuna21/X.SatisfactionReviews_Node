@@ -1,17 +1,10 @@
 import express from 'express';     // Importando Express
+import {paginaInicio, paginaFormulario} from '../controllers/controladorPaginas.js';
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
-    res.render('InicioReviews', {
-        pagina: ' Inicio - Reseñas'
-    });
-});
+router.get('/', paginaInicio);
 
-router.get('/Formulario', (req, res) => {
-    res.render('Formulario', {
-        pagina: ' Calificar Servicio'
-    });
-})
+router.get('/Formulario', paginaFormulario);
 
 export default router;

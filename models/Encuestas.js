@@ -1,6 +1,6 @@
 // imports
 import { Sequelize } from "sequelize";
-import db from "../config/db";
+import db from "../config/db.js";
 
 
 export const Encuestas = db.define('encuestas_satisfaccion', {
@@ -24,4 +24,8 @@ export const Encuestas = db.define('encuestas_satisfaccion', {
         allowNull: false,
         defaultValue: 'KW-2027'
     }
+}, {
+    tableName: 'encuestas_satisfaccion',
+    freezeTableName: true,  //Evita pluralizar la tabla
+    timestamps: false
 });

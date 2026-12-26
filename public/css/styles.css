@@ -109,3 +109,19 @@ footer .nav a,
         height: 10rem;
     }
 }
+
+.material-symbols-outlined.estrella {
+  font-size: 1.35rem;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.estrella-llena {
+  color: #f59e0b;
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.estrella-vacia {
+  color: #cbd5e1;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

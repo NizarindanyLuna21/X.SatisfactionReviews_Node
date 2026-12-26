@@ -16,7 +16,7 @@ const db = new Sequelize('rateflow', 'root', 'cisco123.21', {
         acquire: 30000,
         idle: 10000
     },
-    operatorsAliases: false
+    // operatorsAliases: false
 });
 
 export default db;
