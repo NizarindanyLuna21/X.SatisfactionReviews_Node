@@ -14,9 +14,11 @@ const paginaInicio = async(req, res) => {
 
 const paginaFormulario = (req, res) => {
     res.render('Formulario', {
-        pagina: ' Calificar Servicio'
+        pagina: ' Calificar Servicio',
+        errores: [],
+        datos: {}
     });
-}
+};
 
 export {
     paginaInicio,

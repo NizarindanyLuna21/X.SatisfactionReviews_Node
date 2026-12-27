@@ -4,29 +4,37 @@ block contenido
     main.container.mt-5
         h1.mt-5.text-center Encuesta de satisfacción
         .row
-            h2.d.block.w-100.text-center Cuentanos tu experiencia
+
+            .col-12
+                 h2.d.block.w-100.text-center Cuentanos tu experiencia
+           
+            if(errores)
+                .col-12
+                    each error in errores
+                        .alert.col.alert-danger.text-center= error.mensaje
+
 
             .row.justify-content-center.col
                 .col-md-8
                     form(action="/Formulario" method="POST")
                         .form-group
                             label(for="nombre") Nombre
-                            input#nombre(type="text", placeholder="Tu Nombre", name="nombre", class="form-control")
+                            input#nombre(type="text", placeholder="Tu Nombre", name="nombre", class="form-control", value=(datos ? datos.nombre : ''))
 
                         .form-group
                             label(for="correo") Correo Electronico
-                            input#correo(type="text", placeholder="Tu correo", name="correo", class="form-control")
+                            input#correo(type="text", placeholder="Tu correo", name="correo", class="form-control", value=(datos ? datos.correo : ''))
                         
                         .form-group
                             label.d-block Calificación
                             .rating-stars
                                 each n in [5, 4, 3, 2, 1]
-                                    input(type="radio" id=`estrella-${n}` name="calificacion" value=n required)
+                                    input(type="radio" id=`estrella-${n}` name="calificacion" value=n)
                                     label(for=`estrella-${n}` title=`${n} estrellas`)
                                         span.material-symbols-outlined.estrella star     
 
                         .form-group
                             label(for="comentarios") Comentarios
-                            textarea#comentarios(placeholder="Tu comentario o sugerencia", name="comentarios", class="form-control" rows=3)                    
+                            textarea#comentarios(placeholder="Tu comentario o sugerencia", name="comentarios", class="form-control" rows=3)= datos ? datos.comentarios : ''
 
                         input.btn.btn-success.btn-block(type="submit" value="Enviar reseña")

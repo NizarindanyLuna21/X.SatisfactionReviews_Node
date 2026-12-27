@@ -20,9 +20,11 @@ app.set('view engine', 'pug');
 // Definir carpeta publica -> archivos estaticos
 app.use(express.static('public'));
 
+// Leer datos del formulario
+app.use(express.urlencoded({extended: true}));
+
 // Agregar router
 app.use('/', router);
-
 
 app.listen(port, () => {
     console.log(`El servidor esta funconando en el puerto ${port}`)
