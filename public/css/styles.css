@@ -97,6 +97,8 @@ footer .nav a,
     background-color: rgb(245, 245, 245);
 }
 
+/* Logo Inicio */
+
 .logo-site {
     display: block;
     width: auto;
@@ -110,6 +112,7 @@ footer .nav a,
     }
 }
 
+/* Estrellas Inicio Resenias */
 .material-symbols-outlined.estrella {
   font-size: 1.35rem;
   vertical-align: middle;
@@ -124,4 +127,35 @@ footer .nav a,
 .estrella-vacia {
   color: #cbd5e1;
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Estrellas formulario */
+
+.rating-stars {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 0.2rem;
+}
+
+.rating-stars input {
+  display: none;
+}
+
+.rating-stars label {
+  cursor: pointer;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.rating-stars label .estrella {
+  font-size: 2rem;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  transition: color 0.15s ease;
+}
+
+    /* Dorado de estrellas en hover */
+.rating-stars input:checked ~ label,
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+  color: #f59e0b;
 }

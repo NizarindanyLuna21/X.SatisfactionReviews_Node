@@ -2,7 +2,31 @@ extends ./layouts/index
 
 block contenido
     main.container.mt-5
-        h1.my-5.text-center Encuesta de satisfacción
+        h1.mt-5.text-center Encuesta de satisfacción
         .row
+            h2.d.block.w-100.text-center Cuentanos tu experiencia
 
-            h2.d.block.w-100.col Cuentanos tu experiencia
+            .row.justify-content-center.col
+                .col-md-8
+                    form(action="/Formulario" method="POST")
+                        .form-group
+                            label(for="nombre") Nombre
+                            input#nombre(type="text", placeholder="Tu Nombre", name="nombre", class="form-control")
+
+                        .form-group
+                            label(for="correo") Correo Electronico
+                            input#correo(type="text", placeholder="Tu correo", name="correo", class="form-control")
+                        
+                        .form-group
+                            label.d-block Calificación
+                            .rating-stars
+                                each n in [5, 4, 3, 2, 1]
+                                    input(type="radio" id=`estrella-${n}` name="calificacion" value=n required)
+                                    label(for=`estrella-${n}` title=`${n} estrellas`)
+                                        span.material-symbols-outlined.estrella star     
+
+                        .form-group
+                            label(for="comentarios") Comentarios
+                            textarea#comentarios(placeholder="Tu comentario o sugerencia", name="comentarios", class="form-control" rows=3)                    
+
+                        input.btn.btn-success.btn-block(type="submit" value="Enviar reseña")
