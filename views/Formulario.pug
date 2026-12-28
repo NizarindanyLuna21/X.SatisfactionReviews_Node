@@ -7,11 +7,19 @@ block contenido
 
             .col-12
                  h2.d.block.w-100.text-center Cuentanos tu experiencia
-           
-            if(errores)
+
+            - const listaErrores = Array.isArray(errores) ? errores : []
+            - const errGeneral = listaErrores.find(e => e.campo === 'general')
+            - const errNombre = listaErrores.find(e => e.campo === 'nombre')
+            - const errCorreo = listaErrores.find(e => e.campo === 'correo')
+            - const errCalificacion = listaErrores.find(e => e.campo === 'calificacion')
+            - const errComentarios = listaErrores.find(e => e.campo === 'comentarios')
+            - const calActual = (datos && datos.calificacion) ? String(datos.calificacion) : '5'
+
+
+            if(errGeneral)
                 .col-12
-                    each error in errores
-                        .alert.col.alert-danger.text-center= error.mensaje
+                    .alert.col.alert-danger.text-center= errGeneral.mensaje
 
 
             .row.justify-content-center.col
@@ -20,21 +28,32 @@ block contenido
                         .form-group
                             label(for="nombre") Nombre
                             input#nombre(type="text", placeholder="Tu Nombre", name="nombre", class="form-control", value=(datos ? datos.nombre : ''))
+                            if(errNombre)
+                                small.text-danger.d-block.mt-1= errNombre.mensaje
+
 
                         .form-group
                             label(for="correo") Correo Electronico
                             input#correo(type="text", placeholder="Tu correo", name="correo", class="form-control", value=(datos ? datos.correo : ''))
-                        
+                            if(errCorreo)
+                                small.text-danger.d-block.mt-1= errCorreo.mensaje
+
+
                         .form-group
                             label.d-block Calificación
                             .rating-stars
                                 each n in [5, 4, 3, 2, 1]
                                     input(type="radio" id=`estrella-${n}` name="calificacion" value=n)
                                     label(for=`estrella-${n}` title=`${n} estrellas`)
-                                        span.material-symbols-outlined.estrella star     
+                                        span.material-symbols-outlined.estrella star
+                            if(errCalificacion)
+                                small.text-danger.d-block.mt-1= errCalificacion.mensaje  
+
 
                         .form-group
                             label(for="comentarios") Comentarios
                             textarea#comentarios(placeholder="Tu comentario o sugerencia", name="comentarios", class="form-control" rows=3)= datos ? datos.comentarios : ''
+                            if(errComentarios)
+                                small.text-danger.d-block.mt-1= errComentarios.mensaje 
 
                         input.btn.btn-success.btn-block(type="submit" value="Enviar reseña")
